@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pills.fm — Launch Something New</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo">
+        <img src="logo.png" alt="pills.fm" class="logo-img" />
+        <span class="logo-text">pills.fm</span>
+      </a>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Explore</a>
+        <a href="#">Docs</a>
+      </div>
+    </div>
+    <div class="nav-center">
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search by CA or ticker" />
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="btn-connect" id="connectWalletBtn" onclick="connectPhantom()">
+        <img src="https://phantom.app/img/phantom-logo.png" alt="Phantom" class="phantom-icon" onerror="this.style.display='none'" />
+        Connect Wallet
+      </button>
+    </div>
+  </nav>
+
+  <!-- WALLET STATUS BAR -->
+  <div class="wallet-status" id="walletStatus" style="display:none;">
+    <div class="wallet-status-inner">
+      <span class="wallet-dot"></span>
+      <span id="walletAddress">Connected: ...</span>
+      <button class="btn-disconnect" onclick="disconnectWallet()">Disconnect</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="hero">
+      <h1>Launch something new</h1>
+      <p class="hero-sub">List your project. Trade shares. Get funded.</p>
+    </div>
+
+    <div class="card form-card">
+
+      <!-- PROJECT INFO -->
+      <section class="form-section">
+        <div class="section-label">PROJECT INFO</div>
+        <div class="project-info-row">
+          <div class="upload-box" onclick="document.getElementById('imageUpload').click()">
+            <input type="file" id="imageUpload" accept="image/*" style="display:none" onchange="previewImage(event)" />
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Upload Image</span>
+            </div>
+            <img id="previewImg" style="display:none; width:100%; height:100%; object-fit:cover; border-radius:10px;" />
+          </div>
+          <div class="info-fields">
+            <input type="text" class="field" placeholder="Name" id="projectName" />
+            <input type="text" class="field" placeholder="Ticker" id="projectTicker" />
+          </div>
+        </div>
+        <textarea class="field textarea" placeholder="Description" id="projectDesc"></textarea>
+
+        <!-- SOCIAL LINKS -->
+        <details class="social-links-toggle">
+          <summary>SOCIAL LINKS <span class="optional-tag">(OPTIONAL)</span> <span class="chevron">▾</span></summary>
+          <div class="social-fields">
+            <div class="social-field-row">
+              <span class="social-icon">🐦</span>
+              <input type="text" class="field" placeholder="X / Twitter URL" />
+            </div>
+            <div class="social-field-row">
+              <span class="social-icon">📸</span>
+              <input type="text" class="field" placeholder="Instagram URL" />
+            </div>
+            <div class="social-field-row">
+              <span class="social-icon">🎵</span>
+              <input type="text" class="field" placeholder="TikTok URL" />
+            </div>
+            <div class="social-field-row">
+              <span class="social-icon">✈️</span>
+              <input type="text" class="field" placeholder="Telegram URL" />
+            </div>
+            <div class="social-field-row">
+              <span class="social-icon">🌐</span>
+              <input type="text" class="field" placeholder="Website URL" />
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- LAUNCH TYPE -->
+      <section class="form-section">
+        <div class="section-label">LAUNCH TYPE</div>
+        <div class="section-desc">Earn 1% of total trading volume</div>
+        <select class="field select" id="launchType">
+          <option value="founder">Founder Mode</option>
+          <option value="community">Community Mode</option>
+          <option value="dao">DAO Mode</option>
+        </select>
+      </section>
+
+      <!-- FEE SHARING -->
+      <section class="form-section fee-sharing-section">
+        <div class="section-row">
+          <div>
+            <div class="section-label">FEE SHARING</div>
+            <div class="section-desc">Share fees with up to 100 creators, apps, or wallets.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="feeSharingToggle" onchange="toggleFeeSharing()" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- FEE SHARING PANEL -->
+        <div class="fee-sharing-panel" id="feeSharingPanel" style="display:none;">
+          <div class="fee-sharing-intro">
+            <p>Share your trading fees with creators on your favorite platforms. Each platform gets a percentage of your 1% trading fee.</p>
+          </div>
+
+          <div class="platform-grid" id="platformGrid">
+
+            <!-- X / Twitter -->
+            <div class="platform-card" id="platform-x">
+              <div class="platform-header">
+                <div class="platform-icon platform-x">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+                </div>
+                <div>
+                  <div class="platform-name">X (Twitter)</div>
+                  <div class="platform-sub">Share fees to a creator's X account</div>
+                </div>
+                <label class="toggle toggle-sm">
+                  <input type="checkbox" onchange="togglePlatform('x', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="platform-fields" id="fields-x" style="display:none;">
+                <div class="platform-input-row">
+                  <input type="text" class="field" placeholder="X profile URL or @username" id="link-x" />
+                </div>
+                <div class="platform-input-row">
+                  <label class="field-label">Fee percentage</label>
+                  <div class="percent-row">
+                    <input type="range" class="range-slider" min="1" max="50" value="10" oninput="updatePercent('x', this.value)" id="range-x" />
+                    <span class="percent-badge" id="pct-x">10%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="platform-card" id="platform-ig">
+              <div class="platform-header">
+                <div class="platform-icon platform-ig">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div>
+                  <div class="platform-name">Instagram</div>
+                  <div class="platform-sub">Share fees to an IG creator</div>
+                </div>
+                <label class="toggle toggle-sm">
+                  <input type="checkbox" onchange="togglePlatform('ig', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="platform-fields" id="fields-ig" style="display:none;">
+                <div class="platform-input-row">
+                  <input type="text" class="field" placeholder="Instagram profile URL or @username" id="link-ig" />
+                </div>
+                <div class="platform-input-row">
+                  <label class="field-label">Fee percentage</label>
+                  <div class="percent-row">
+                    <input type="range" class="range-slider" min="1" max="50" value="10" oninput="updatePercent('ig', this.value)" id="range-ig" />
+                    <span class="percent-badge" id="pct-ig">10%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TikTok -->
+            <div class="platform-card" id="platform-tt">
+              <div class="platform-header">
+                <div class="platform-icon platform-tt">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+                </div>
+                <div>
+                  <div class="platform-name">TikTok</div>
+                  <div class="platform-sub">Share fees to a TikTok creator</div>
+                </div>
+                <label class="toggle toggle-sm">
+                  <input type="checkbox" onchange="togglePlatform('tt', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="platform-fields" id="fields-tt" style="display:none;">
+                <div class="platform-input-row">
+                  <input type="text" class="field" placeholder="TikTok profile URL or @username" id="link-tt" />
+                </div>
+                <div class="platform-input-row">
+                  <label class="field-label">Fee percentage</label>
+                  <div class="percent-row">
+                    <input type="range" class="range-slider" min="1" max="50" value="10" oninput="updatePercent('tt', this.value)" id="range-tt" />
+                    <span class="percent-badge" id="pct-tt">10%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Telegram -->
+            <div class="platform-card" id="platform-tg">
+              <div class="platform-header">
+                <div class="platform-icon platform-tg">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.269c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 13.801l-2.95-.924c-.64-.203-.653-.64.136-.954l11.5-4.437c.535-.194 1.003.131.396.762z"/></svg>
+                </div>
+                <div>
+                  <div class="platform-name">Telegram</div>
+                  <div class="platform-sub">Share fees to a Telegram channel</div>
+                </div>
+                <label class="toggle toggle-sm">
+                  <input type="checkbox" onchange="togglePlatform('tg', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="platform-fields" id="fields-tg" style="display:none;">
+                <div class="platform-input-row">
+                  <input type="text" class="field" placeholder="Telegram channel URL or @username" id="link-tg" />
+                </div>
+                <div class="platform-input-row">
+                  <label class="field-label">Fee percentage</label>
+                  <div class="percent-row">
+                    <input type="range" class="range-slider" min="1" max="50" value="10" oninput="updatePercent('tg', this.value)" id="range-tg" />
+                    <span class="percent-badge" id="pct-tg">10%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /platform-grid -->
+
+          <!-- FEE SUMMARY -->
+          <div class="fee-summary" id="feeSummary">
+            <div class="fee-summary-row">
+              <span>Total fee shared</span>
+              <span id="totalFeeShared" class="fee-total">0%</span>
+            </div>
+            <div class="fee-summary-row">
+              <span>Remaining (you keep)</span>
+              <span id="feeRemaining" class="fee-remaining">100%</span>
+            </div>
+            <div class="fee-bar-wrap">
+              <div class="fee-bar" id="feeBar" style="width:0%"></div>
+            </div>
+          </div>
+
+        </div><!-- /fee-sharing-panel -->
+      </section>
+
+      <!-- LAUNCH A COMPANY -->
+      <section class="form-section">
+        <div class="section-row">
+          <div>
+            <div class="section-label">LAUNCH A COMPANY</div>
+            <div class="section-desc">Incorporate a company at launch.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ADMIN SETTINGS -->
+      <section class="form-section">
+        <div class="section-label">ADMIN SETTINGS</div>
+        <div class="section-desc">Admins can manage earnings.</div>
+        <div class="select-wrapper">
+          <span class="select-icon">👤</span>
+          <select class="field select" id="adminSelect">
+            <option value="">Select admin</option>
+            <option value="founder">Founder (you)</option>
+            <option value="multisig">Multisig</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- OWNERSHIP -->
+      <section class="form-section">
+        <div class="section-label">OWNERSHIP</div>
+        <div class="section-desc">Buy shares before anyone else.</div>
+        <div class="dollar-input">
+          <span>$</span>
+          <input type="number" class="field no-border" placeholder="0.00" id="ownershipAmt" min="0" step="0.01" oninput="updateOwnership(this.value)" />
+        </div>
+        <div class="ownership-status" id="ownershipStatus">
+          <span class="status-dot green"></span>
+          <span class="status-dot gray"></span>
+        </div>
+        <div class="ownership-presets">
+          <button class="preset-btn" onclick="setOwnership(1,26)"><div>1%</div><div class="preset-price">$26</div></button>
+          <button class="preset-btn" onclick="setOwnership(10,271)"><div>10%</div><div class="preset-price">$271</div></button>
+          <button class="preset-btn" onclick="setOwnership(30,1000)"><div>30%</div><div class="preset-price">$1,000</div></button>
+          <button class="preset-btn active" onclick="setOwnership(50,2111)"><div>50%</div><div class="preset-price">$2,111</div></button>
+          <button class="preset-btn" onclick="setOwnership(80,6300)"><div>80%</div><div class="preset-price">$6,300</div></button>
+        </div>
+      </section>
+
+      <!-- SUBMIT -->
+      <button class="btn-launch" id="launchBtn" onclick="handleLaunch()">
+        <span id="launchBtnText">Connect Wallet to Launch</span>
+      </button>
+
+    </div><!-- /form-card -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Terms</a>
+      <a href="#">Docs</a>
+      <a href="#">Discord</a>
+      <a href="#">Support</a>
+    </div>
+    <p class="footer-copy">© 2026 Pills.fm. Pills.fm is an exchange tool only. We do not create projects, provide endorsements, recommendations, or investment advice. Trading involves risk and is for entertainment purposes only.</p>
+  </footer>
+
+  <!-- WALLET MODAL -->
+  <div class="modal-overlay" id="walletModal" style="display:none;" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('walletModal')">✕</button>
+      <div class="modal-title">Connect Wallet</div>
+      <div class="modal-sub">Choose your wallet to get started</div>
+      <div class="wallet-options">
+        <button class="wallet-option" onclick="connectPhantom()">
+          <img src="https://phantom.app/img/phantom-logo.png" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%23AB9FF2%22/><text y=%2228%22 x=%2210%22 font-size=%2222%22>👻</text></svg>'" width="36" height="36" style="border-radius:8px;" />
+          <span>Phantom</span>
+          <span class="wallet-badge">Popular</span>
+        </button>
+        <button class="wallet-option" onclick="connectSolflare()">
+          <svg width="36" height="36" viewBox="0 0 40 40" style="border-radius:8px;"><rect width="40" height="40" rx="10" fill="#FC7227"/><text y="28" x="8" font-size="22">🌞</text></svg>
+          <span>Solflare</span>
+        </button>
+        <button class="wallet-option" onclick="showComingSoon()">
+          <svg width="36" height="36" viewBox="0 0 40 40" style="border-radius:8px;"><rect width="40" height="40" rx="10" fill="#1D1D1D"/><text y="28" x="8" font-size="22">⬛</text></svg>
+          <span>Backpack</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal" style="display:none;" onclick="closeModalOutside(event)">
+    <div class="modal-box success-modal">
+      <div class="success-icon">🚀</div>
+      <div class="modal-title">Project Launched!</div>
+      <div class="modal-sub">Your project is live on pills.fm. Share it everywhere!</div>
+      <div class="share-buttons">
+        <button class="share-btn share-x" onclick="shareToX()">Share on X</button>
+        <button class="share-btn share-ig" onclick="shareToIG()">Share on Instagram</button>
+        <button class="share-btn share-tt" onclick="shareToTT()">Share on TikTok</button>
+        <button class="share-btn share-tg" onclick="shareToTG()">Share on Telegram</button>
+      </div>
+      <button class="btn-launch" style="margin-top:16px;" onclick="closeModal('successModal')">View Project →</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
