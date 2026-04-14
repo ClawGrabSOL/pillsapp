@@ -299,6 +299,22 @@ window.addEventListener('load', async () => {
   }
 });
 
+// ── Copy CA ──────────────────────────────────
+
+function copyCA() {
+  const ca = '7P9dcGGHSg294aCJGbaxDQ4phqhq4VHg1iH7BHzspump';
+  navigator.clipboard.writeText(ca).then(() => {
+    showToast('✅ CA copied to clipboard!');
+    const el = document.getElementById('caAddress');
+    const orig = el.textContent;
+    el.textContent = 'Copied!';
+    el.style.color = '#fff';
+    setTimeout(() => { el.textContent = orig; el.style.color = ''; }, 1500);
+  }).catch(() => {
+    showToast('CA: 7P9dcGGHSg294aCJGbaxDQ4phqhq4VHg1iH7BHzspump');
+  });
+}
+
 // ── Keyboard shortcuts ────────────────────────
 
 document.addEventListener('keydown', e => {

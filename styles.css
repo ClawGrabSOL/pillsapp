@@ -144,6 +144,64 @@ body::before {
 
 .nav-right { min-width: 160px; display: flex; justify-content: flex-end; }
 
+/* CA BANNER */
+.ca-bar {
+  position: sticky;
+  top: 57px;
+  z-index: 99;
+  background: rgba(8,35,14,0.92);
+  border-bottom: 1px solid rgba(61,219,98,0.2);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+.ca-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ca-address {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-bright);
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: color var(--transition);
+}
+
+.ca-address:hover { color: #fff; }
+
+.ca-copy-btn {
+  background: rgba(61,219,98,0.12);
+  border: 1px solid rgba(61,219,98,0.25);
+  border-radius: 6px;
+  color: var(--green-bright);
+  cursor: pointer;
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  transition: all var(--transition);
+}
+
+.ca-copy-btn:hover {
+  background: rgba(61,219,98,0.25);
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .ca-bar { gap: 6px; }
+  .ca-address { font-size: 11px; }
+}
+
 .btn-connect {
   display: flex;
   align-items: center;
